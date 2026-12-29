@@ -1,0 +1,45 @@
+$ python3 -B check/checks.py
+complete 4 320
+complete 5 475
+complete 6 684
+complete 7 931
+complete 8 1216
+complete 9 1539
+balanced bipartite 3 504
+balanced bipartite 4 800
+balanced bipartite 5 1140
+balanced bipartite 6 1596
+balanced bipartite 7 2128
+cube 3 672
+cube 4 1600
+cube 5 3840
+Petersen 840
+triangular prism 504
+Total exact distance tests 18789
+Biregular checks, both orientations 1008
+
+$ python3 -B check/radial.py
+triangular prism 144 exact radial decompositions
+cube 192 exact radial decompositions
+degrees 6 and 3, both starts 216 exact radial decompositions
+outgoing 2 0 blocks 16 tilt checks passed
+outgoing 2 0 blocks 64 tilt checks passed
+outgoing 2 0 blocks 256 tilt checks passed
+outgoing 5 0 blocks 16 tilt checks passed
+outgoing 5 0 blocks 64 tilt checks passed
+outgoing 5 0 blocks 256 tilt checks passed
+outgoing 5 2 blocks 16 tilt checks passed
+outgoing 5 2 blocks 64 tilt checks passed
+outgoing 5 2 blocks 256 tilt checks passed
+outgoing 2 5 blocks 16 tilt checks passed
+outgoing 2 5 blocks 64 tilt checks passed
+outgoing 2 5 blocks 256 tilt checks passed
+outgoing 7 3 blocks 16 tilt checks passed
+outgoing 7 3 blocks 64 tilt checks passed
+outgoing 7 3 blocks 256 tilt checks passed
+blocks 128 free shortfall 0.510528 normal 0.484349
+blocks 1024 free shortfall 0.50565 normal 0.489059
+blocks 8192 free shortfall 0.49235 normal 0.482928
+blocks 65536 free shortfall 0.480137 normal 0.475339
+160 exact tilted laws passed
+

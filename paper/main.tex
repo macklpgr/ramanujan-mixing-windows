@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=27mm,bottom=26mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Mixing windows on Ramanujan graphs and bigraphs},pdfauthor={Mack Grenfell},pdfsubject={Non-backtracking walks, ordinary random walk and relative entropy},linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Mixing windows on Ramanujan graphs and bigraphs}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{article}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{article}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\pa}[1]{\left(#1\right)}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.25em}\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\linespread{1.045}
+\begin{document}\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Mixing windows on Ramanujan\\graphs and bigraphs\par}
+\vspace{9pt}
+{\color{slate}Mack Grenfell\hfill 29 December 2026\par}
+\vspace{13pt}
+\small\textbf{Abstract.}
+We prove a bounded total variation cutoff window for non-backtracking walks on every fixed-degree Ramanujan graph, without a girth hypothesis. A second difference argument handles biregular graphs with the adjacency Ramanujan bound, even with an unrestricted kernel on either side. For ordinary random walk we obtain the total variation and $L^p$ mixing times to bounded additive error for $1<p<2$, and a limiting profile in relative entropy. In total variation the Gaussian approximation uses the tree radius $\log_b(n/\sqrt t)$ in place of $\log_b n$, where $b$ is the branching factor per unit of time. The shift changes the mixing time by order $\log\log n$.\par
+\endgroup
+
+\section{The bounded window}
+All graphs are finite, simple and connected. First take a $(q+1)$-regular graph on $n$ vertices, $q\ge2$. Assume that every adjacency eigenvalue apart from $\pm(q+1)$ lies in $[-2\sqrt q,2\sqrt q]$. The walk chooses a uniform neighbour, then a uniform neighbour other than the vertex just left. For a directed-edge start it begins with the specified edge, and a step moves to the next edge. Compare with the uniform law on the state space, restricted in a bipartite graph to the side allowed by time and start. For edges use the side of the tail. Let $D_t$ be the maximum total variation distance over starts.
+\begin{theorem}\label{reg}
+Put $N=n$ for vertices or $N=n(q+1)$ for directed edges, and choose $m=\lceil\log_q N\rceil$ or one more. For all integers $h\ge0$,
+\[
+ D_{m+2h}\le
+ \begin{cases}
+ (1+h)q^{-h} &\text{on vertices},\\
+ (1+(1+\sqrt q)h)q^{-h} &\text{on directed edges}.
+ \end{cases}
+\]
+For $t\ge1$ the respective lower bounds are $1-2(q+1)q^{t-1}/N$ and $1-2q^t/N$.
+\end{theorem}
+The lower bounds count possible paths. The two choices of $m$ cover both parities. For example, on any cubic Ramanujan graph the vertex bound at $m+22$ is $12/2048$, independent of graph size and starting point.
+
+\topic{Vertex proof}
+Let $P_t$ be the endpoint kernel and $A$ the adjacency matrix. Then
+\[
+ P_0=I,\qquad P_1=A/(q+1),\qquad qP_{t+2}=AP_{t+1}-P_t\quad(t\ge0).
+\]
+Indeed the length-two count is $A^2-(q+1)I$. For $t\ge1$ extend the length-$(t+1)$ paths and remove $q$ forbidden reversals per path of length $t$. Divide by the path count. Put $r=\sqrt q$. On a nontrivial eigenvector of eigenvalue $2rx$, the multiplier $z_t$ of $r^tP_t$ satisfies
+\[
+ z_0=1,\qquad z_1=2qx/(q+1),\qquad z_{t+2}=2xz_{t+1}-z_t.
+\]
+The recurrence preserves
+\[
+ (z_t-xz_{t+1})^2+(1-x^2)z_{t+1}^2
+ =z_t^2+z_{t+1}^2-2xz_tz_{t+1}=1-\frac{4qx^2}{(q+1)^2}.
+\]
+In particular $|z_{t+2}-z_t|\le2$ throughout $[-1,1]$, including the endpoints.
+
+For a starting vertex $v$ and event $S$, denote the probability error by $e_t$. The constant eigenvector and, if present, the alternating eigenvector give exactly the reference law. The two parts of a regular bipartite graph have the same size. In an orthonormal eigenbasis for counting measure, the remaining terms give
+\[
+ r^t e_t=\sum_i a_i b_i z_{i,t},\qquad a_i=\phi_i(v),\qquad
+ b_i=\langle\phi_i,\one_S-|S|/n\rangle .
+\]
+Bessel's inequality gives $\sum a_i^2\le1$ and $\sum b_i^2\le |S|(1-|S|/n)\le n/4$. Consequently
+\begin{equation}\label{increment}
+ |r^{t+2}e_{t+2}-r^te_t|\le 2\sum_i|a_i b_i|\le\sqrt n .
+\end{equation}
+Start the sum at $m$. Since $|e_m|\le1$ and $\sqrt n\le r^m$, the rescaled error after $h$ increments is at most $r^m+h\sqrt n$. Divide by $r^{m+2h}$ and take the supremum over $S$.\hfill$\square$
+
+\topic{Relation to previous work}
+Lubetzky and Peres \cite[Proposition 3.1 and Theorem 3.5]{lp} give the directed-edge decomposition and a window of order at most $\log\log n$. Nestoridi and Sarnak \cite[Theorem 1.1]{ns} obtain a bounded vertex window with logarithmic girth. In fact their Lemma 4.3 and the identity following (18) give the multiplier estimate immediately. In terms of the first-kind Chebyshev polynomials it reads
+\[
+ z_{t+2}-z_t=\frac{2(qT_{t+2}(x)-T_t(x))}{q+1}.
+\]
+The point of \eqref{increment} is that the probability bound at the transition charges only the excess time. The variance asymptotic of \cite[Conjecture 1.8]{ns} is a separate question.
+
+\topic{Edge proof}
+For the transition operator $B$ on functions of edges and an adjacency eigenfunction $u$ of eigenvalue $\lambda$, its tail and head lifts $T,H$ satisfy
+\[
+ BT=H,\qquad BH=(\lambda H-T)/q .
+\]
+Distinct members of an orthonormal eigenbasis give mutually orthogonal spans since mixed inner products are adjacency matrix elements. Within a pair the correlation is $\lambda/(q+1)$, so only the trivial pairs collapse to lines. The orthogonal complement of all lifts has zero sums at both endpoints, and $B$ acts there as $-1/q$ times reversal.
+
+On a two-dimensional block $M=rB$ has determinant one and trace $\lambda/r\in[-2,2]$. Its unitary triangularization has diagonal $w,\bar w$ on the unit circle and off-diagonal entry of modulus at most $r$, by double stochasticity. For $f(z)=z^{t+2}-z^t$ the divided difference is
+\[
+ \frac{f(w)-f(\bar w)}{w-\bar w}=w^{t+1}+\bar w^{t+1},
+\]
+with the derivative at $w=\pm1$. Thus the diagonal of $f(M)$ has norm at most two and its off-diagonal part has norm at most $2r$. This gives $\norm{f(M)}\le 2+2r$, valid also on the reversal space. After removing the trivial lines, the point and centered indicator in \eqref{increment} have norms at most $1$ and $\sqrt N/2$. Repeating the same sum proves Theorem~\ref{reg}.\hfill$\square$
+
+\section{Two degrees and the zero eigenspace}
+Let $G$ be bipartite with degrees $K+1$ on $U$ and $k+1$ on $V$, for fixed $K>k\ge2$. Let $A$ be the biadjacency matrix, with rows in $U$. Put $Q=Kk$, $r=\sqrt Q$ and $N=|E|$. We impose the following condition on each nonzero singular value $s$ other than the top value $\sqrt{(K+1)(k+1)}$:
+\begin{equation}\label{adj}
+ \sqrt K-\sqrt k\le s\le\sqrt K+\sqrt k .
+\end{equation}
+This is the adj-Ramanujan condition of Evra, Feigon, Maurischat and Parzanchevski \cite[(1.3)--(1.4)]{efmp}. It allows zeros on both sides. The lower bound on \emph{positive} singular values is essential to the argument.
+
+\begin{theorem}\label{bi}
+Start at any directed edge. Compare with uniform measure on the $N$ edges of the current orientation. With $m=\lceil\log_Q N\rceil$ one has
+\[
+ D_{2t}\ge1-Q^t/N,\qquad D_{2(m+h)}\ll_{K,k} k^{-h}\quad(h\ge0).
+\]
+The non-backtracking window is bounded about $\log_r N$ individual steps, also for the endpoint law from any vertex with uniform first step.
+\end{theorem}
+
+Compare \cite[Theorems 4.13, 4.16 and 4.17]{efmp}, which include a logarithmic-logarithmic window under the stronger Ramanujan condition and a bounded window with logarithmic girth. Here we require neither transitivity nor a bound on the size of the kernel. We prove a norm estimate at the same time, for later use.
+
+\begin{lemma}\label{positivity}
+Let $F_j$ be centered densities relative to uniform probability on a finite set of size $N$. Here centered means a probability density minus a reference density bounded by two. Let $b>1$, $0\le c<1$, $H_j=F_j+cF_{j-1}$ and $F_{-1}=0$. Suppose for $j\ge3$ that
+\begin{equation}\label{diff}
+ \norm{H_j-b^{-1}H_{j-2}}_2\le C\sqrt N\, b^{-j/2}.
+\end{equation}
+Let $m=\lceil\log_b N\rceil$. For $1\le p<2$, $a=1-1/p$, one has
+\[
+ \norm{F_j}_p\ll (N/b^j)^a\quad(0\le j\le m+1).
+\]
+For $h\ge0$ one has
+\[
+ \norm{F_{m+h}}_p\ll
+ \begin{cases}
+ (1+h)b^{-h/2}& c=0,\\
+ c^h& b^{-1/2}<c<1 .
+ \end{cases}
+\]
+Constants may depend on $b,c,C,p$. For $j\le m+1$ and for the implied constants in the last display the dependence on $p$ can be bounded by $O((2-p)^{-1})$.
+\end{lemma}
+\begin{proof}
+Write $Y_j=H_j-b^{-1}H_{j-2}$ for $j\ge3$. Its $L^1$ norm is bounded, so interpolation with weight $2a$ on \eqref{diff} gives $\norm{Y_j}_p\ll (N/b^j)^a$. The starting terms $H_0,H_1,H_2$ obey the same estimate by the bound $N^a$ for any probability density. Expanding $H_j$ backwards gives
+\[
+ \norm{H_j}_p\ll (N/b^j)^a\sum_{i\ge0} b^{-i(1-2a)}
+ \ll (2-p)^{-1}(N/b^j)^a .
+\]
+For $j\le m+1$ use positivity. The density at $j$ is bounded pointwise by $H_j+2(1+c)$, and $(N/b^j)^a$ is bounded below in this range. This proves the early estimate even if $cb^a>1$.
+
+After $m$ sum the $L^2$ bounds on $Y_j$ in $L^p$ to obtain
+$\norm{H_{m+h}}_p\ll ((2-p)^{-1}+h)b^{-h/2}$, starting from $m$ or $m+1$ (if $m=0$, start instead from indices 1 and 2). This suffices for $c=0$. For $c>b^{-1/2}$ iterate $F_j=H_j-cF_{j-1}$ from $m$. The sum after division by $c^h$ converges by $1/(c\sqrt b)<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bi}]
+Work on edges oriented $U\to V$. The two-step transition $P$ is doubly stochastic because each individual step preserves the corresponding uniform laws. For a unit singular pair $Ag=sf$, $A^*f=sg$, let $T(u,v)=f(u)$ and $H(u,v)=g(v)$. Direct averaging gives
+\[
+ PT=(sH-T)/k,\qquad PH=(sPT-H)/K .
+\]
+The spans for distinct pairs in an orthonormal singular decomposition are orthogonal. Within a pair, in counting measure, $\langle T,H\rangle=s$, $\norm{T}^2=K+1$, $\norm{H}^2=k+1$. Only the top pair collapses, giving the constants. On the two separate spaces of lifts from $\ker A^*$ and $\ker A$ the eigenvalues are $-1/k$ and $-1/K$, respectively. On the orthogonal complement of all lifts both endpoint sums vanish, so each step is negative reversal divided by the number of choices and $P=I/Q$ there.
+
+On each remaining positive block $rP$ has determinant one and trace $(s^2-K-k)/r\in[-2,2]$. The unitary triangularization used in the edge proof gives
+\[
+ \norm{(rP)^j-(rP)^{j-2}}\le 2+2r\qquad(j\ge2)
+\]
+on these blocks and on the $-1/K,1/Q$ spaces. The factor $P+k^{-1}I$ cancels the whole $-1/k$ space, irrespective of dimension. Thus on the orthogonal complement of the constants,
+\[
+ \norm{(P^j-Q^{-1}P^{j-2})+k^{-1}(P^{j-1}-Q^{-1}P^{j-3})}
+ \le(2+2r)(1+r/k)r^{-j}\quad(j\ge3).
+\]
+These are operator norms in the original edge inner product. Applying the adjoint to a point density minus one, of norm at most $\sqrt N$ proves \eqref{diff} for $b=Q$, $c=1/k$. Reversing orientation merely interchanges the two zero directions. Lemma~\ref{positivity} with $p=1$ proves the upper bound since $k<r$. Counting the $Q^t$ paths gives the lower bound. Odd times follow by contraction. From a vertex, choose a uniform first edge and read the tail of the edge after the specified number of transitions. This projects the uniform reference to the appropriate uniform vertex law. Counting endpoints gives the corresponding lower bound since each side has size comparable to $N$.
+\end{proof}
+
+\topic{Consequences for both walks without reversals}
+For regular graphs use $b=q$, $c=0$, and full-space uniform measure. The operator estimates in Section~1 give \eqref{diff} on applying the adjoints to a point density. Passing to the allowed parity class multiplies the norm of a centered density by a bounded factor. In the two-degree case convexity and projection give the bounds on vertices too. Thus each fixed $1<p<2$ has a bounded non-backtracking window. Early divergence follows by H\"older on the support. For the relative entropy, use
+\[
+ 0\le u\log u-u+1\ll |u-1|^p\quad(u\ge0,\ 3/2\le p\le2),
+\]
+uniformly by Taylor expansion at one and the growth at infinity. Taking $p=2-1/(h+2)$ bounds the late entropy by $O((1+h)^2 b^{-h})$ in the regular case and $O((1+h)^2 k^{-2h})$ in the two-degree case, with $h$ in the respective time units. The logarithm of the reciprocal reference mass of the support is a lower bound before the window. We make no assertion at $p=2$.
+
+\section{Ordinary random walk}
+Now allow immediate reversals. Count time in blocks of one step in a regular graph and two steps in a graph with unequal degrees. Measure tree distance in the same units at the ends of blocks. Write $n$ for the total number of vertices. Put
+\[
+ \begin{array}{c|cc}
+ & b & u\\ \hline
+ \text{regular} & q&0\\
+ \text{two degrees} & Kk&K+k
+ \end{array}
+ \qquad
+ \Prob(X=i)=\frac{1}{b+u+1}
+ \begin{cases}b & i=1,\\u&i=0,\\1&i=-1.\end{cases}
+\]
+Let $v=\E X>0$, $\sigma^2=\operatorname{Var} X$, $L=\log_b n$ and let $\Phi$ be the standard normal distribution function. Logarithms without subscript are natural. For a starting vertex $x$ let $f_t$ be the density of the ordinary walk relative to the uniform law $\pi_t$ on the allowed vertices. Write
+\[
+ d_x(t)=\tfrac12\norm{f_t-1}_1,\qquad
+ d_{p,x}(t)=\norm{f_t-1}_p,\qquad
+ I_x(t)=\int f_t\log f_t\,d\pi_t .
+\]
+Use $t_{\TV}(\epsilon)$ and $t_p(\epsilon)$ for the first block times at which the corresponding worst-start distances are at most $\epsilon$. These distances and the relative entropy are nonincreasing by Markov contraction since the reference law evolves with the walk.
+
+\begin{theorem}\label{ordinary}
+In the settings of Theorems~\ref{reg} and \ref{bi}, uniformly in starting vertices as $n\to\infty$, the following hold.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item For $|vt-L|\le A\sqrt t$ with fixed $A$,
+\begin{equation}\label{tvformula}
+ d_x(t)=\Phi\pa{\frac{L-\frac12\log_b t-vt}{\sigma\sqrt t}}+O_A(t^{-1/2}).
+\end{equation}
+For fixed $0<\epsilon<1$ this gives
+\[
+ t_{\TV}(\epsilon)=\frac{L}{v}-\frac{\sigma\Phi^{-1}(\epsilon)}{v^{3/2}}\sqrt L
+ -\frac{\log_b L}{2v}+O_\epsilon(1).
+\]
+\item For fixed $1<p<2$, set $a=1-1/p$ and
+\[
+ \lambda_p=-\log \E b^{-aX}=-\log\frac{b^{1/p}+u+b^{1-1/p}}{b+u+1}>0.
+\]
+For every fixed $\epsilon>0$,
+\begin{equation}\label{pformula}
+ t_p(\epsilon)=\frac{a}{\lambda_p}\pa{\log n-\tfrac12\log\log n}+O_{p,\epsilon}(1).
+\end{equation}
+\item If $z=(vt-L)/(\sigma\sqrt t)>0$ and
+$z^2=\log t-2\log\log t+s+o(1)$ for fixed $s\in\R$, then
+\begin{equation}\label{klformula}
+ I_x(t)\longrightarrow \frac{\sigma\log b}{\sqrt{2\pi}}\e^{-s/2}.
+\end{equation}
+\end{enumerate}
+The lower bounds at the displayed scales hold for all connected graphs of the indicated degree types, without any spectral hypothesis.
+\end{theorem}
+
+For (i) the lower bound means the right side of \eqref{tvformula} minus a constant times $t^{-1/2}$. For (ii) it means a lower bound on the mixing time with bounded additive loss. In (iii) it means a lower bound on the limit inferior. All constants may depend on the degrees. Changing $s$ by a fixed nonzero amount in (iii) changes time by order $\sqrt{L/\log L}$, by differentiating $z^2-\log t+2\log\log t$ near the displayed times. Thus the entropy transition occurs later and in a narrower window than the total variation transition.
+
+For non-bipartite regular Ramanujan graphs the leading Gaussian profile and the $L^p$ mixing times up to $O(\log\log n)$ are due to Lubetzky and Peres \cite[Theorem 1 and Proposition 6]{lp}. See also Ozawa \cite{ozawa} for an entropy argument for total variation cutoff. The two-degree setting is related to \cite[Corollary 4.14]{efmp}. We use the tree projection of \cite[\S2.1]{lp}. Keeping the mass of an individual radius, which is of order $t^{-1/2}$ near the center, is important in both (i) and (ii).
+
+\subsection{The tree radius}
+Lift the ordinary walk to the universal covering tree, starting at its root above $x$. Write $R_t$ for the distance to the root in block units, $w_j=\Prob(R_t=j)$, and $g_j$ for the density of the projected uniform sphere of radius $j$ in the same units. By symmetry on the tree,
+\begin{equation}\label{mix}
+ f_t=\sum_j w_j g_j .
+\end{equation}
+Only radii of the correct parity enter in the regular bipartite case. The sphere law is exactly the non-backtracking endpoint law. For radii in the sum, put $m=\lfloor L\rfloor$. For each $1<s<2$ the previous section gives
+\begin{align}
+ \norm{g_j}_s&\ll_s (n/b^j)^{1-1/s}\quad (0\le j\le m),\label{early}\\
+ \norm{g_{m+h}-1}_s&\ll_s (1+h)\eta^h\quad(h\ge0)\label{late}
+\end{align}
+for some $\eta<1$ depending only on the degrees. Indeed, edge and vertex counts differ by fixed factors, which change the transition index by $O(1)$. In such a bounded overlap one can use either estimate with an enlarged constant. Also the support of $g_j$ has reference mass at most $C b^j/n$, without spectral assumptions.
+
+Let $S_t$ be a sum of $t$ independent copies of $X$. Use the natural coupling in individual steps. At positive radius the outward probabilities in the regular case are $q/(q+1)$, and in the unequal case are $K/(K+1)$ and $k/(k+1)$ alternately in the order determined by the starting side. Summing the two signed steps and dividing by two gives exactly the displayed law of $X$. Use these independent free steps even at the root, changing a proposed inward step there to an outward one for the reflected process. The choice of probabilities depends only on the step number. In particular $R_t\ge S_t$.
+
+\begin{lemma}\label{couple}
+For $0\le a<1/2$ define a new probability $\Prob_a$ through time $t$ by the density $b^{-aS_t}/(\E b^{-aX})^t$. Then
+\[
+ \sup_j\Prob_a(R_t=j)\ll_a t^{-1/2},\qquad
+ \sup_{t\ge1}\E_a (R_t-S_t)^2<\infty .
+\]
+At $a=0$ one also has
+\[
+ \sup_y\left|\Prob(R_t\le y)-\Phi\pa{\frac{y-vt}{\sigma\sqrt t}}\right|\ll t^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+The free blocks remain independent with positive mean, since $b^{1-a}>b^a$. A root visit can occur only at a block boundary in the two-degree case. At time $i$ such a visit implies $S_i\le0$, of probability $O(\e^{-\gamma i})$ for some $\gamma>0$ by an exponential moment. Each visit changes the difference by at most two, so the time of the last visit has an exponential tail and the second moment is bounded.
+
+Let $\ell=\lfloor t/2\rfloor$ and $Z=R_\ell-S_\ell$. Except with exponentially small probability $R_t=S_t+Z$. Conditional on the first $\ell$ blocks, the remaining free sum has largest atom $O_a(t^{-1/2})$ by Berry--Esseen for bounded independent identically distributed variables. This proves the atom estimate. Shifting the last sum by the integer $Z$ changes its distribution function by at most $O_a(Z/\sqrt t)$. Average and apply Berry--Esseen to $S_t$ at $a=0$.
+\end{proof}
+
+\subsection{Total variation}
+Let $J=\lfloor L-\tfrac12\log_b t\rfloor$ and $\alpha=\sum_{j\le J}w_j$. The union of the first $J+1$ projected spheres has reference mass $O(b^J/n)=O(t^{-1/2})$, giving $d_x(t)\ge\alpha-O(t^{-1/2})$ on any such graph.
+
+For the upper estimate, replace $g_j$ by $1$ for $j>m$. This costs $O(t^{-1/2})$ in $L^1$ by \eqref{late} and Lemma~\ref{couple}. Set $G=\sum_{J<j\le m}w_jg_j$. Using \eqref{early} with a fixed $1<p<2$ and summing a geometric series gives
+\[
+ \norm G_p\ll_p t^{-1/2}(n/b^J)^{1-1/p}\ll_p t^{-1/(2p)}.
+\]
+Total variation is the integral of the positive part of the excess density. The first radii contribute at most $\alpha$, and the replaced constant part has mass at most $1-\alpha$. Hence
+\[
+ d_x(t)\le \alpha+\int (G-\alpha)_+\,d\pi_t+O(t^{-1/2})
+ \le \alpha+\alpha^{1-p}\norm G_p^p+O(t^{-1/2}).
+\]
+In the stated window $\alpha$ stays bounded away from zero by Lemma~\ref{couple}. The same lemma now gives \eqref{tvformula}. Substituting the displayed mixing time without its bounded remainder gives argument $\Phi^{-1}(\epsilon)+O_\epsilon(L^{-1/2})$. A sufficiently large constant shift in either direction dominates both errors, since the derivative of the argument is asymptotic to $-v/(\sigma\sqrt t)$ and the normal density is positive there.
+
+\subsection{Summing over scales for the norm estimate}
+A triangle inequality over the central radii of the tilted distribution would cost a power of $t$. The following estimate uses their different support scales.
+\begin{lemma}\label{shell}
+For $1<p<2$ and $a=1-1/p$ one has
+\[
+ \left\|\sum_{j\le m}w_j(g_j-1)\right\|_p
+ \ll_p \left(\sum_{j\le m} w_j^p (n/b^j)^{p-1}\right)^{1/p}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $p<s<2$ and $c=1-1/s$. Test against $h$ of norm one in $L^{p'}$, $1/p'=a$. Realize the finite probability space on $(0,1)$ by intervals, ordering the atoms by decreasing $|h|$ and splitting intervals as needed. Extend all functions by zero past 1. On $I_l=(b^{l-1}/n,b^l/n]$, $l\in\mathbb Z$, put
+\[
+ B_l=(b^l/n)^a\,\mathop{\rm ess\,sup}_{I_l}|h|.
+\]
+Then $\sum_l B_l^{p'}\ll 1$, by integrating $|h|^{p'}$ over the preceding interval. The $L^1$ bound two and \eqref{early} with H\"older on $I_l$ yield
+\[
+ \begin{aligned}
+ \int_{I_l}|h(g_j-1)|
+ &\ll B_l(n/b^l)^a\min(1,(b^{l-j})^c)\\
+ &= B_l(n/b^j)^a\min(b^{a(j-l)},b^{(c-a)(l-j)}).
+ \end{aligned}
+\]
+The minimum is summable in $j-l$. Multiply by $w_j$, apply sequence H\"older for each fixed difference and sum the differences. Duality proves the lemma.
+\end{proof}
+
+Write $U_j=\e^{\lambda_p t}b^{-aj}w_j$. By the change of measure of Lemma~\ref{couple},
+\[
+ U_j=\E_a\!\left[\one_{\{R_t=j\}} b^{-a(R_t-S_t)}\right].
+\]
+Therefore $\max_j U_j\ll_p t^{-1/2}$ and $\sum U_j\le1$. The sum is also bounded below by a positive constant by Jensen's inequality and the bounded second moment. Under $\Prob_a$, $R_t$ lies within $C_p\sqrt t$ of $\E_a S_t$ except on a set of probability $O_p(C_p^{-2})$, by the second moment and independence of free increments. Taking $C_p$ large and applying H\"older to this interval gives
+\[
+ \sum U_j^p\asymp_p t^{-(p-1)/2}.
+\]
+Put $A_t=n^a\e^{-\lambda_p t}t^{-a/2}$. Lemma~\ref{shell} bounds the early part of $f_t-1$ by $O_p(A_t)$. The late part has norm $O_p(t^{-1/2})$ by \eqref{late} and the untilted atom bound. Conversely, on every graph, positivity and the sphere support bound give
+\[
+ \norm{f_t}_p^p\ge\sum_j w_j^p\norm{g_j}_p^p
+ \gg_p\sum_j w_j^p(n/b^j)^{p-1}\gg_p A_t^p.
+\]
+Thus $c_p A_t-1\le d_{p,x}(t)\le C_p(A_t+t^{-1/2})$ for suitable positive constants in the Ramanujan case. At the center in \eqref{pformula}, $A_t$ is bounded above and below by positive constants. Moving a fixed number of blocks changes it by an asymptotically geometric factor. This proves (ii).
+
+\subsection{The relative entropy profile}
+At the times in (iii) let $\alpha=\Prob(R_t\le m)$. Since $R_t\ge S_t$ and $z^2\sim\log t$, the exponential moment bound for the bounded free increments gives $\alpha=O(t^{-\delta})$ for some $\delta>0$. We claim
+\begin{equation}\label{short}
+ I_x(t)=(\log b)\E(L-S_t)_++o(1).
+\end{equation}
+For $j\le m$, the relative entropy of $g_j$ lies between $(L-j)\log b-O(1)$ by support and $(L-j)\log b+O(1)$ by \eqref{early}. For the latter use Jensen in the form $\int g\log g\le (s-1)^{-1}\log\int g^s$. For $j>m$ the same bound with \eqref{late} gives a summable sequence of upper bounds indexed by $j-m$. Convexity and the atom bound now give
+\[
+ I_x(t)\le(\log b)\E(L-R_t)_++O(\alpha+t^{-1/2}).
+\]
+For the reverse inequality give each $j\le m$ a separate label and all $j>m$ one further label. The entropy of this label is at most
+\[
+ -\alpha\log\alpha-(1-\alpha)\log(1-\alpha)+\alpha\log(m+1)=o(1).
+\]
+The relative entropy of a mixture is at least the average of the conditional relative entropies minus the entropy of the label. Indeed on each piece the mixture density dominates the conditional density times its weight. Apply the support lower bound to each early label and nonnegativity to the last. This argument needs no spectral assumption. Finally,
+\[
+ 0\le\E(L-S_t)_+-\E(L-R_t)_+
+ \le \big(\E(R_t-S_t)^2\,\Prob(S_t\le L)\big)^{1/2}=o(1).
+\]
+This proves \eqref{short}, with the lower inequality valid universally.
+
+For completeness let $\varphi$ be the standard normal density. We show
+\begin{equation}\label{gauss}
+ \E(L-S_t)_+\sim \sigma\sqrt t\,\varphi(z)/z^2.
+\end{equation}
+The maximal lattice span $d$ of $X$ is two if $u=0$ and one otherwise. For lattice values $j$ of $S_t$ with $y=(vt-j)/(\sigma\sqrt t)$ in $[z,\log t]$ one has uniformly
+\[
+ \Prob(S_t=j)=(1+o(1))\frac{d}{\sigma\sqrt t}\varphi(y).
+\]
+Here are details to ensure relative accuracy in the tail. Put $\psi(\xi)=\log\E\e^{\xi X}$, and choose $\psi'(\xi)=j/t$, so $\xi=O(\log t/\sqrt t)$. Under the tilt $\e^{\xi S_t-t\psi(\xi)}$ the probability at its mean is $(1+o(1))d/\sqrt{2\pi t\psi''(\xi)}$. Indeed integrate the $t$-th power of the centered characteristic function on $[-\pi/d,\pi/d]$ with factor $d/(2\pi)$. Its modulus off any fixed neighborhood of zero is uniformly less than one by maximal span and continuity. Near zero its logarithm is $-\psi''(\xi)w^2/2+O(|w|^3)$ in frequency $w$, uniformly. Scaling by $\sqrt t$ and using a Gaussian majorant proves the estimate. Undo the tilt using
+\[
+ t\psi(\xi)-\xi j=-y^2/2+O(y^3/\sqrt t).
+\]
+Beyond $\log t$ the shortfall contribution is $O(t\e^{-c(\log t)^2})$ by an exponential moment. In the remaining sum set $w=z(y-z)$, with mesh $d\cdot z/(\sigma\sqrt t)$, where $d$ denotes the lattice span. After division by the right hand side of \eqref{gauss}, the sum is a Riemann sum for
+\[
+ \int_0^\infty w\e^{-w-w^2/(2z^2)}\,dw \ \longrightarrow\ 1 .
+\]
+The mesh tends to zero and the tails are uniformly bounded by sums of $w\e^{-w}$. This proves \eqref{gauss}. Since $\sqrt t\,\e^{-z^2/2}/z^2\to\e^{-s/2}$, equation \eqref{short} proves (iii) and completes Theorem~\ref{ordinary}.\hfill$\square$
+
+\begin{thebibliography}{4}\small
+\bibitem{efmp} S. Evra, B. Feigon, K. Maurischat and O. Parzanchevski.
+\href{https://arxiv.org/abs/2312.06507v3}{\textit{Ramanujan bigraphs}}. arXiv:2312.06507v3.
+\bibitem{lp} E. Lubetzky and Y. Peres.
+\href{https://arxiv.org/abs/1507.04725}{\textit{Cutoff on all Ramanujan graphs}}. arXiv:1507.04725.
+\bibitem{ns} E. Nestoridi and P. Sarnak.
+\href{https://arxiv.org/abs/2103.15176}{\textit{Bounded cutoff window for the non-backtracking random walk on Ramanujan graphs}}. arXiv:2103.15176.
+\bibitem{ozawa} N. Ozawa.
+\href{https://arxiv.org/abs/2009.00837}{\textit{An entropic proof of cutoff on Ramanujan graphs}}. arXiv:2009.00837.
+\end{thebibliography}
+\smallskip
+\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. A Lean proof checks the numerical bound for the regular vertex walk given the spectral data, coefficient and probability bounds. The remaining proofs are in prose. No person has checked the mathematics.}
+\end{document}
