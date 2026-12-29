@@ -2,7 +2,7 @@
 
 Mack Grenfell · 29 December 2026
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Interactive page](https://onlytheorems.com/paper/ramanujan-mixing-windows) · [Author’s page](https://mackgrenfell.com/maths/papers/ramanujan-mixing-windows)
 
 How many steps does a walk need to forget where it started? On a fixed-degree Ramanujan graph, a walk that never immediately turns back crosses the mixing threshold in a bounded number of steps. Short cycles are allowed. The paper also treats biregular graphs and uses the correct side of a bipartite graph at each step.
 
