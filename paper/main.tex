@@ -32,10 +32,10 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Mixing windows on Ramanujan\\graphs and bigraphs\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill Version 1.1\enspace$\cdot$\enspace 29 December 2026\par}
+{\color{slate}Mack Grenfell\hfill Version 1.2\enspace$\cdot$\enspace 30 December 2026\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
-We prove a bounded total variation cutoff window for non-backtracking walks on every fixed-degree Ramanujan graph, without a girth hypothesis. For vertices we reduce a bounded $L^2$ window to collision bounds at two consecutive times. A second difference argument handles biregular graphs with the adjacency Ramanujan bound, even with an unrestricted kernel on either side. For ordinary random walk we obtain the total variation and $L^p$ mixing times to bounded additive error for $1<p<2$, and a limiting profile in relative entropy. In total variation the Gaussian approximation uses the tree radius $\log_b(n/\sqrt t)$ in place of $\log_b n$, where $b$ is the branching factor per unit of time. The shift changes the mixing time by order $\log\log n$.\par
+On every fixed-degree Ramanujan graph, a non-backtracking walk mixes in total variation in a bounded window about $L=\log_q n$, where the degree is $q+1$. In $L^2$ the latest possible centre is $L+\log_q L$, on both vertices and directed edges. Two vertices with identical neighbours force the delay. We construct such graphs in every degree. Averaging the squared error over starting vertices restores the bounded window about $L$. We prove the variance asymptotic of Nestoridi and Sarnak when $L-t\to\infty$ and bound the sum of squared relative errors through any fixed multiple of $L$. We also treat biregular graphs, and obtain mixing times to bounded error for ordinary walk in total variation and $L^p$ for $1<p<2$, with a limiting profile in relative entropy.\par
 \endgroup
 
 \section{The bounded window}
@@ -141,7 +141,281 @@ Consequently for each $C\ge0$, the inequalities $nc_m\le C^2+a$ at both times ar
  E_{m+2h}\le(C+2h)q^{-h}
  \quad\text{for both times and every }h\ge0 .
 \]
-For the converse take $h=0$. More generally, $E_{m+2h}\le B$ implies $nc_m\le(q^hB+2h)^2+a$. Thus a bounded $L^2$ window in a fixed-degree family is equivalent to $nc_m=O(1)$ uniformly over starts and both times. Here a bounded window requires small distance at \emph{all} sufficiently late fixed offsets and beyond. On the early side Cauchy--Schwarz on the support gives $E_t^2\ge n/((q+1)q^{t-1})-a$ for $t\ge1$. This criterion supplies neither the uniform collision bound nor the variance asymptotic of \cite[Conjecture 1.8]{ns}.
+For the converse take $h=0$. More generally, $E_{m+2h}\le B$ implies $nc_m\le(q^hB+2h)^2+a$. Thus a bounded $L^2$ window in a fixed-degree family is equivalent to $nc_m=O(1)$ uniformly over starts and both times. Here a bounded window requires small distance at \emph{all} sufficiently late fixed offsets and beyond. On the early side Cauchy--Schwarz on the support gives $E_t^2\ge n/((q+1)q^{t-1})-a$ for $t\ge1$. The next two sections separate the worst start from the average in \cite[Conjecture 1.8]{ns}.
+
+\section{How late can a single start mix?}\label{worst}
+
+Write $d=q+1$, $r=\sqrt q$, $L=\log_q n$, and restore the starting vertex in $E_t(v)$ and $c_t(v)$. Two distinct vertices with identical neighbourhoods will be called twins.
+
+\begin{theorem}\label{delay}
+Under the hypotheses of Theorem~\ref{reg}, for every vertex $v$ and fixed $C>0$,
+\begin{equation}\label{worstup}
+ E_t(v)^2\ll_{q,C} n(1+t)q^{-t}\qquad(0\le t\le CL).
+\end{equation}
+For each $q\ge2$ there are arbitrarily large such graphs with twins. At either twin $u$, for every $t\ge0$,
+\begin{equation}\label{twineq}
+ q^t c_t(u)\ge \frac{q-1}{q+1}\lfloor t/2\rfloor .
+\end{equation}
+The examples can be taken bipartite for every $q$, and non-bipartite for every odd prime power $q$.
+\end{theorem}
+
+Consequently the largest possible order of $nc_m(v)$ at \emph{both} times of the collision criterion is $\log n$. For any fixed degree the latest possible $L^2$ transition has a bounded window about
+\[
+ L+\log_q L .
+\]
+Precisely, the supremum of $E_t(v)$ over graphs, starts and times $t\ge L+\log_q L+h$ tends to zero as $h\to\infty$. For $t\le 2L$ this follows from \eqref{worstup}, and for $t>2L$ use $E_t(v)^2\le n(1+t)^2 q^{-t}$ from the two-step multiplier bound. In the examples $E_t(u)$ tends uniformly to infinity for $0\le t\le L+\log_q L-h$ as $h\to\infty$. For $t\ge L/2$ use \eqref{twineq}, and earlier use the support bound. These conclusions also hold after division by $\sqrt a$ to use the accessible side.
+
+\subsection{A local estimate at the spectral edge}
+For every integer $0\le j\le L$ a ball $B_j$ of radius $j$ about $v$ has
+\begin{equation}\label{balls}
+ q^j/12\le |B_j|\ll_q q^j .
+\end{equation}
+Indeed $T_j(A/(2r))\delta_v$ is supported there. Its sum is $(r^j+r^{-j})/2$ and its squared counting norm is at most $1+2q^j/n$, by the spectral hypothesis. Use Cauchy--Schwarz for the lower bound and count paths for the upper bound.
+
+Take an integer $1\le R\le L/2$ and let $H$ be the adjacency matrix on the induced ball $B_R$. Put $b=1/R$ and $x=2r\cosh b$. Extending a test vector by zero, its Rayleigh quotient is at most $2r+d|B_R|/n$ by projection onto constants. Since $H$ has nonnegative entries this also bounds its norm. For $n$ sufficiently large, uniformly in $R$,
+\[
+ \norm H\le 2r+(x-2r)/2,\qquad x-\norm H\gg_q R^{-2}.
+\]
+Write $f=(xI-H)^{-1}\delta_v$. The Neumann series is nonnegative. We claim
+\begin{equation}\label{green}
+ f(v)\ll_q R .
+\end{equation}
+
+If $y$ is adjacent to $w$ in the ball and $\operatorname{dist}(v,w)\le R-k$, then
+\[
+ f(w)\ge b_k f(y),\qquad
+ b_k=\frac{\sinh((k+1)b)}{r\sinh((k+2)b)} .
+\]
+Indeed $b_0=1/x$. For $k\ge1$ all $q$ other neighbours of $w$ are in the ball, and each has value at least $b_{k-1} f(w)$ by induction. Use $xf\ge Hf$ and $b_k=(x-qb_{k-1})^{-1}$. Multiplying along a shortest path of length $j\le R/2$ gives
+\[
+ f(w)\ge r^{-j}\frac{\sinh((R-j+1)b)}{\sinh((R+1)b)}f(v)
+ \gg q^{-j/2} f(v).
+\]
+For $l=\lfloor R/2\rfloor$, summation by parts and \eqref{balls} give
+\[
+ \sum_{w\in B_l}q^{-\operatorname{dist}(v,w)}
+ =q^{-l}|B_l|+(1-1/q)\sum_{j<l}q^{-j}|B_j|\gg R .
+\]
+Thus $R f(v)^2\ll\norm f_2^2\le f(v)/(x-\norm H)$, proving \eqref{green}. The diagonal at $v$ of $(xI+H)^{-1}$ is at most $f(v)$ by the same series.
+
+\topic{From the ball to the walk}
+For $|\lambda|\le\norm H$ we have
+\[
+ |z_R(\lambda/(2r))|^2\ll_q (x-\lambda)^{-1}+(x+\lambda)^{-1}.
+\]
+Inside the Ramanujan interval the invariant and two-step bound give the minimum of $(1+R)^2$ and $(1-\lambda^2/(4q))^{-1}$, taking the latter as infinity at an endpoint. Outside, write $|\lambda|=2r\cosh y$ with $0<y\le b$. The recurrence gives
+\[
+ z_R(\cosh y)=\cosh(Ry)+\frac{q-1}{q+1}\coth y\,\sinh(Ry)=O(R),
+\]
+and $z_R$ has parity $R$. This proves the estimate since $x-2r\asymp_q R^{-2}$.
+
+Every power through degree $R$ applied to $\delta_v$ agrees for $A$ and $H$ after extension by zero. The spectral theorem on the ball and \eqref{green} now give
+\[
+ q^R c_R(v)=\norm{z_R(H/(2r))\delta_v}_2^2\ll_q R .
+\]
+To go further use
+$z_t=2T_{\lfloor t/2\rfloor}z_{\lceil t/2\rceil}-z_{t\bmod 2}$,
+by the recurrence. On the nontrivial spectrum the first-kind polynomial is bounded by one. Halving a bounded number of times for $t\le CL$ therefore gives
+$q^{t/2}E_t(v)/\sqrt n\ll_{q,C}\sqrt{1+t}$ by the triangle inequality. This proves \eqref{worstup}, enlarging constants for bounded $n$.
+
+\subsection{Twins and the cost of returning}
+Let $u,w$ be twins. From $u$ the second step lands at $w$ with probability $1/q$, and conditional on this event the preceding neighbour is uniform. Averaging over that neighbour leaves a uniform first step for the remaining walk. Thus
+\[
+ qP_{t+2}(u,\cdot)=P_t(w,\cdot)+R_t,
+\]
+where $R_t$ is nonnegative with mass $q-1$. Its support has size at most $d(q-1)q^t$ by counting paths whose second step escapes the pair. Squaring, dropping the cross term and applying Cauchy--Schwarz gives
+\[
+ q^{t+2}c_{t+2}(u)\ge q^t c_t(w)+(q-1)/d .
+\]
+Iterate with the twins interchanged to get \eqref{twineq}. In particular, at $t=\lceil L\rceil+j$ for any integer $j\ge0$,
+\[
+ E_t(u)^2\ge \frac{(q-1)\lfloor t/2\rfloor}{(q+1)q^{j+1}}-a .
+\]
+Neither inequality needs a spectral hypothesis.
+
+\topic{Keeping twins in a Ramanujan lift}
+Kahale \cite[Theorem 5.2]{kahale} constructs almost Ramanujan graphs with twins for prime $q$. Kamber and Kaufman \cite[Theorem 1.1]{kk} construct Ramanujan graphs with a growing set for which every neighbour is adjacent to exactly two members. We need a fixed pair and the exact spectral bound.
+
+Start with $K_{d,d}$. Given a connected bipartite Ramanujan graph with twins $u,w$, fix the signs on all edges incident to either twin to be positive and choose independent uniform signs elsewhere. Write $J=G-\{u,w\}$ and $\mu_J(x)=\sum_M(-1)^{|M|}x^{|J|-2|M|}$, summed over matchings. The expected characteristic polynomial of the signed adjacency is
+\begin{equation}\label{signed}
+ x\left(x\mu_J(x)-2\sum_{i\sim u}\mu_{J-i}(x)\right).
+\end{equation}
+Replace the two twin basis vectors by their normalized sum and difference. The difference gives an isolated zero, the sum a star of weight $\sqrt2$. Every permutation cycle of length at least three uses a random edge just once and averages to zero. The remaining transpositions give matchings, with weight two on a matched star edge.
+
+For $x>2r$ and any induced subgraph $F$ of $J$, the matching polynomial is positive, and the ratios $R(F,i)=\mu_{F-i}(x)/\mu_F(x)$ satisfy
+\[
+ R(F,i)=\left(x-\sum_{j\sim_F i}R(F-i,j)\right)^{-1},
+ \qquad R(F,i)<1/r\quad\text{if }\deg_F i\le q .
+\]
+Indeed separate matchings according to the edge at $i$, if any, and induct from the empty graph. The neighbours have degree at most $q$ after deletion, and even for degree $d$ the denominator exceeds $2r-d/r>0$. In $J$ each neighbour of $u$ has degree $q-1$, so its ratio is less than $(2r-(q-1)/r)^{-1}=r/d$. Hence \eqref{signed} is positive for $x>2r$.
+
+Order the fixed edges first. The interlacing family of Marcus, Spielman and Srivastava \cite[Definition 4.3 and Theorems 4.4, 5.2]{mss} gives, below this prefix, a completion whose largest signed eigenvalue is at most the largest root of \eqref{signed}. Bipartiteness gives the lower bound $-2r$. Form the two-sheeted lift by keeping sheets on positive edges and switching on negative edges. On sheet sums the adjacency is the original one and on differences it is the signed one. The lift is simple, regular and bipartite, and connected since $d>2r$ stays simple. The twins on either one sheet remain twins. Mark one pair and repeat.\hfill$\square$
+
+\topic{Non-bipartite examples}
+For every odd prime power $q$, there are also arbitrarily large non-bipartite Ramanujan graphs of degree $q+1$ with twins. We use the change of variables and generator squares of Kamber and Kaufman \cite[\S2]{kk}, then take a quotient by a subfield group.
+
+Let $k$ run through positive powers of two, $k\ge2$, and put $Q=q^k$, $F=\mathbb F_Q$, $E=\mathbb F_{Q^2}$. Choose $s\in F$ with $s$ and $s-1$ both nonsquares. Indeed, for the quadratic character $\chi$ extended by zero, $\chi(-1)=1$ and
+$\sum_x\chi(x(x-1))=-1$, by substituting $1-1/x$ for $x\ne0$. Summing $(1-\chi(x))(1-\chi(x-1))/4$ gives $(Q-1)/4$ choices. Every proper intermediate field over $\mathbb F_q$ lies in $\mathbb F_{q^{k/2}}$, whose elements are squares in $F$. Thus $s$ has degree $k$. Take $t\in E$ with $t^2=s$. Then $u=2t/(1+t)$ has degree $2k$ and is a square in $E$, since its norm to $F$ is $4s/(s-1)$.
+
+Choose a nonsquare $\epsilon\in\mathbb F_q$ and set
+\[
+ D=\operatorname{diag}(\sqrt\epsilon,-\sqrt\epsilon),\qquad
+ J=\begin{pmatrix}0&1\\s-1&0\end{pmatrix}
+ \quad\text{over }F.
+\]
+For the $q+1$ solutions $(c_i,e_i)\in\mathbb F_q^2$ of $c_i^2-\epsilon e_i^2=-1$, put
+\[
+ X_i=(c_i I+e_i D)J,\qquad M_i=I+X_i/(1+t).
+\]
+Then $X_i^2=(1-s)I$, $\det M_i=u$, and the projective classes $\gamma_i$ of $M_i$ are closed under inversion by negating the pair. Apply Morgenstern's theorem \cite[Theorem 4.13(a), (16)]{mor} with the minimal polynomial of $u$ and $u$ as the residue of the variable. Its generators are represented, after negating $e_i$, by
+\[
+ \begin{pmatrix}1& c_i+e_i\sqrt\epsilon\\
+ (u-1)(c_i-e_i\sqrt\epsilon)&1\end{pmatrix}.
+\]
+Conjugating by $\operatorname{diag}((1+t)^{-1},1)$ gives $M_i$, since $(u-1)(1+t)=t-1$. The polynomial has even degree and $u$ is a square, so the Cayley graph on $G=\operatorname{PSL}_2(E)$ with generators $\gamma_i$ is connected, non-bipartite and Ramanujan.
+
+Take $H=\operatorname{PSL}_2(F)$ and join $Hg$ to $Hg\gamma_i$. No $\gamma_i$ is conjugate into $H$, since $(\operatorname{tr} M_i)^2/\det M_i=4/u\notin F$. Nor is $\gamma_i\gamma_j^{-1}$ for $i\ne j$. Indeed $M_iM_j^{-1}$ has determinant one and trace
+\[
+ (1-B)+(1+B)/t,\qquad B=c_i c_j-\epsilon e_i e_j .
+\]
+If $B=-1$, the difference of the pairs has norm zero, forcing $i=j$. Thus the trace lies outside $F$, whereas both determinant-one representatives of any conjugate of a member of $H$ have trace in $F$. This excludes loops and repeated neighbours everywhere. The quotient is connected and non-bipartite, and lifting functions to $G$ gives the Ramanujan bound. It has $Q(Q^2+1)$ vertices.
+
+Finally $\operatorname{PGL}_2(F)$ lies in $G$ since every element of $F$ is a square in $E$. Each $\gamma_i^2$ is represented by $I+X_i$, of determinant $s$. Thus all $H\gamma_i^2$ equal the other coset of $H$ in $\operatorname{PGL}_2(F)$. This vertex shares all $q+1$ neighbours $H\gamma_i$ with $H$.\hfill$\square$
+
+\topic{Example}
+For $q=3$, take $k=2$, $\epsilon=2$, $i^2=2$ and $s=2+i$ in $\mathbb F_9$. The quotient has 738 vertices. At a twin, the numbers of ordered pairs of paths ending together at steps 7 and 8 are respectively 19,212 and 134,632, out of $2916^2$ and $8748^2$. The accompanying program enumerates the cosets using the invariant $g^{-1}\bar g$ on determinant-one matrices, with the bar denoting the nontrivial automorphism of $E/F$. Indeed equality of invariants means the two matrices differ on the left by an element of $\operatorname{SL}_2(F)$, and negating a matrix preserves its invariant.
+
+\subsection{Locating the window for each start}
+In fact a single collision probability specifies the centre to bounded error. Put $m=\lceil L\rceil$,
+$F=\max(1,E_m(v))$. For each graph and start, use the centre
+\[
+ m+2\log_q F .
+\]
+The upper and lower window statements above hold uniformly with this choice. They hold also for worst-start distance if $F$ is formed with the worst start at $m$.
+
+To see this, take $s=1$ for $x\ge0$ and $s=-1$ otherwise. The invariant in Section~1 equals
+\[
+ \tfrac12(1+|x|)(z_{t+1}-s z_t)^2
+ +\tfrac12(1-|x|)(z_{t+1}+s z_t)^2 .
+\]
+Thus the change in $|z_t|$ is at most $\sqrt2$. Apply the reverse triangle inequality to the vectors of absolute spectral coefficients to obtain
+\[
+ |r^{t-m}E_t(v)-E_m(v)|\le\sqrt2\,|t-m| .
+\]
+The same estimate holds for the maximum over starts. If $j=t-m\ge 2\log_q F+h$, the upper bound is $q^{-h/2}+\sqrt2\,j r^{-j}$. On the early side consider any sequence with $2\log_q F-j\to\infty$. If $j\to-\infty$, support gives divergence. On any subsequence with $j$ bounded below, $F$ tends to infinity and $|j|=O(1+\log F)$, so $E_t(v)\sim r^{-j}F\to\infty$. These two cases exclude a bounded subsequence.
+
+\topic{Directed edges}
+The latest possible worst-start window on directed edges has the same centre $L+\log_q L$ to bounded error. Start at $e=(u,v)$ and let $H_t^e$ be the law of the head and $D_t^e$ the edge law, both with their reference laws subtracted. Write $\bar e=(v,u)$ and $\widetilde P_t(v,\cdot)$ for the centered vertex law. For $t\ge1$,
+\[
+ qH_t^e=d\widetilde P_t(v,\cdot)-H_{t-1}^{\bar e},\qquad
+ qD_t^e(y,z)=H_{t-1}^e(y)-D_{t-1}^e(z,y).
+\]
+The first identity removes the forbidden first step from $v$ and the second removes the last reversal. The uniform laws on the prescribed sides obey the same identities. Apply \eqref{worstup} in counting norm, iterating first one identity and then the other. After multiplication by $r^t$, each iteration sums a geometric series of ratio $1/r$ (lifting from heads to edges costs $\sqrt d$). Both counting norms are $O_{q,C}(\sqrt{1+t}\,q^{-t/2})$ through time $CL$. Multiply the edge norm by $\sqrt{nd}$ for density error. Contraction handles later times by starting at $\lfloor 2L\rfloor$ for large $n$ and using the blocks of Section~1 for bounded $n$. Conversely the vertex law at time $t$ is the tail projection after $t$ edge steps from a uniformly chosen first edge. Projection and averaging contract the density norm, so the example in Theorem~\ref{delay} supplies the edge lower bound as well.
+
+\section{Variance averaged over the starting vertex}\label{average}
+
+For $t\ge1$ put $N_t=dq^{t-1}$, $d=q+1$, $L=\log_q n$ and
+\[
+ V_t=\frac{N_t}{n}\sum_v\big(c_t(v)-a/n\big)
+     =\frac{N_t}{n^2}\sum_v E_t(v)^2 .
+\]
+Nestoridi and Sarnak \cite[Conjecture 1.8]{ns} ask for $V_t\sim1$ at every $t<2L$ for their Ramanujan graphs, whose spectral hypothesis excludes $-d$. Sarnak and Zubrilina \cite[\S3]{sz} obtain this asymptotic up to $(2-\epsilon)L$ for a family of arithmetic graphs.
+
+\begin{theorem}\label{averaged}
+Under the hypotheses of Theorem~\ref{reg}, for fixed $C>0$,
+\[
+ V_t=1+O_q\big((1+L-t)^{-1}\big)\quad(1\le t\le L),
+ \qquad
+ \sum_{1\le t\le CL}|V_t-1|^2\ll_{q,C}1 .
+\]
+\end{theorem}
+
+In particular, on vertex-transitive graphs the bound on $V_t$ controls every start. In general the root mean square of $E_t(v)$ over $v$ has a bounded window about $L$, by the support bound and \eqref{shift}. We get $V_t\sim1$ whenever $L-t\to\infty$. In any interval of $H\to\infty$ times up to $CL$ the same asymptotic holds outside $o(H)$ times, since at most $O_{q,C}(\epsilon^{-2})$ times have error above $\epsilon$. The estimates leave open the pointwise asymptotic at and beyond $L$.
+
+\subsection{Counting loops and controlling polynomials}
+Write $\tau=n^{-1}\operatorname{tr}$, and $\tau_*$ for the same sum restricted to the nontrivial spectrum, still divided by $n$. Let $M_j$ count non-backtracking walks of length $j$, with weight $q^{-j/2}$ each, and $M_0=I$. With $U_j$ the second-kind Chebyshev polynomial evaluated at $A/(2r)$, the recurrence gives
+\[
+ M_j=U_j-q^{-1}U_{j-2}\quad(j\ge2),\qquad M_1=U_1,\qquad
+ V_t=\frac qd\,\tau_*(M_t^2).
+\]
+Here $M_t=(d/q)r^tP_t$ for $t\ge1$.
+
+Call a positive-length closed non-backtracking walk a core if its last edge does not reverse its first. Count walks with their start and direction. Let $b_k$ be the mean over vertices of the weight of length-$k$ cores based there, and put $B_s=\sum_{1\le k\le s}b_k$, zero for $s\le0$. Removing matching initial and reversed final edges gives a unique core with a tail. For a given core a tail of length $j\ge1$ has $(d-2)q^{j-1}$ choices, each costing $q^{-j}$ for the two traversals. In particular
+\begin{equation}\label{avtails}
+ \tau(M_k)\le B_k\quad(k\ge1),\qquad
+ \sum_{k=1}^s\tau(M_k)\le\sum_{k=1}^s B_k .
+\end{equation}
+Set $D=\lfloor2L\rfloor$. Our main estimate, with integer indices throughout, will be
+\begin{equation}\label{avZ}
+ Z=\max_{1\le u\le D}u^2 B_{D-u}\ll_q1 .
+\end{equation}
+
+First keep $Z$ on the right of the estimates. For fixed $C>0$ and any real coefficients we claim
+\begin{equation}\label{avgram}
+ \tau_*\left(\left(\sum_{j=0}^{\lfloor CD\rfloor} \alpha_j W_j\right)^2\right)
+ \ll_{q,C} (1+Z)\sum_j\alpha_j^2,\qquad W_j=M_j\ \text{or}\ U_j .
+\end{equation}
+Indeed $M_iM_j$ is a nonnegative combination of $M_{i+j-2k}$ for $0\le k\le\min(i,j)$, with coefficient one for $k=0$. After $k\ge1$ cancellations the surviving path determines the junction. If $l$ of its two pieces are nonempty, the deleted excursion has $(d-l)q^{k-1}$ choices, with its first edge avoiding the $l$ adjacent surviving edges, and weight $q^{-k}$. Thus the coefficients are at most $d/q$ and the coefficient of $I$ in $M_i^2$ is exactly $d/q$ for $i\ge1$. For $i,j\le D/4$, use $B_k\le4Z/D^2$ for $k\le D/2$ in \eqref{avtails} to obtain
+\[
+ 0\le\tau(M_iM_j)\ll_q \one_{\{i=j\}}+Z/D .
+\]
+This proves \eqref{avgram} to degree $D/4$ even with $\tau$, by Cauchy--Schwarz. It passes to $U_j=\sum_{k=0}^{\lfloor j/2\rfloor}q^{-k}M_{j-2k}$ by the triangle inequality and the geometric series. To double the number of indices on the nontrivial spectrum use
+\[
+ U_{s+j}=2T_sU_j+U_{s-j-2}\quad(0\le j<s),\qquad U_{-1}=0,
+\]
+where $T_s$ has norm at most one there. Thus control on indices $0,\ldots,s-1$ controls $0,\ldots,2s-1$ with a constant loss. A bounded number of doublings and the formula for $M_j$ prove \eqref{avgram}.
+
+\subsection{Inserting loops along shortest paths}
+Assume $Z\ge1$ and take $u$ attaining the maximum in \eqref{avZ}. The core lengths in
+\[
+ I=(D-2u,D-u]\cap\mathbb N_{\ge1}
+\]
+have total mean weight $b=B_{D-u}-B_{D-2u}\ge3Z/(4u^2)$. For a directed edge $e$ let $F(e)$ count with weights the cores of these lengths at its head which can follow $e$ and precede its reversal. The mean over all directed edges is $(d-2)b/d$, since precisely two incoming edges are excluded. With the uniform edge norm,
+\[
+ \norm F_2\ll_q\sqrt{u(1+Z)} .
+\]
+Indeed $F(e)$ is bounded by the corresponding diagonal entry of $\sum_{k\in I} M_k$. Its nontrivial part has mean squared entry on the diagonal at most its normalized squared Hilbert--Schmidt norm, bounded by \eqref{avgram}. Every entry of the trivial part is $O_q(q^{D/2}/n)=O_q(1)$ by a geometric sum. For bounded $u$ the mean and norm estimates already bound $Z$.
+
+Take $h=\lfloor u/10\rfloor$ and suppose $u$ sufficiently large in terms of $q$. The total weight of loops starting with $e$, with these core lengths and tail length $j\ge1$, is
+\[
+ q^{-1}(B^{j-1}F)(e)
+\]
+for the directed-edge transition $B$ of Section~1. There are $q^{j-1}$ choices after the specified first edge and the two tail traversals cost $q^{-j}$. Sum over an even number of consecutive $j$ in $[h,2h]$, omitting at most one. The constant part of the sum is $\gg_q hb$ and the alternating part cancels. The remaining part has norm $O_q(h^2 q^{-h/2}\norm F_2)$, since on the nontrivial space $\norm{B^k}\ll_q (1+k)q^{-k/2}$ by the triangular blocks of Section~1 (the divided difference of $z^k$ has modulus at most $k$ on the unit circle). As $b\ge3Z/(4u^2)$ and $Z\ge1$, the error divided by $hb$ is exponentially small in $h$. By Chebyshev's inequality all but an exponentially small fraction of vertices are good, meaning that \emph{each} outgoing edge supplies loop weight $\gg_q hb$.
+
+Let $J=(D-2u,D-u+5h]\cap\mathbb N_{\ge1}$ and $K=\sum_{k\in J}M_k$. For a pair $v,w$ at distance $\ell\in[h/3,h]$ fix a shortest path. If all its interior vertices are good, insert one loop at any one of them, choosing the first edge off the path, distinct from the two path edges there. Each resulting walk is non-backtracking and has length in $J$. Its first departure from the chosen path identifies the insertion position, and removing the known prefix and suffix recovers the loop. Thus
+\[
+ K(v,w)\gg_q q^{-\ell/2} h^2 b .
+\]
+The trivial contribution is $O_q(q^{(D-u+5h)/2}/n)=O_q(q^{-(u-5h)/2})$, negligible here since $h^2b\gg_q1$.
+
+The ball bounds \eqref{balls} give $\gg_q nq^j$ ordered pairs of distances in $(j-c,j]$ for a sufficiently large fixed integer $c=c(q)$. For $h/2\le j\le h$, only an exponentially small fraction of these pairs can have a chosen path meeting a bad vertex. Indeed among all non-backtracking paths of any given length each specified position is uniform, and there are $O_q(nq^j)$ paths of lengths at most $j$. Sum over the positions. Using $\gg_q h$ disjoint such intervals and summing the squared entries after deleting the trivial part gives
+\[
+ u Z^2\ll_q h^5 b^2\ll_q \tau_*(K^2)\ll_q u(1+Z)
+\]
+by \eqref{avgram}. This proves \eqref{avZ}.
+
+\subsection{The variance and its exceptional times}
+For $1\le t\le L$ with $D-2t\ge1$, cancellation and \eqref{avtails} give
+\[
+ 0\le \tau(M_t^2)-d/q\ll_q \sum_{k=1}^{2t} B_k\ll_q (D-2t)^{-1}.
+\]
+Deleting the trivial terms costs $O_q(q^t/n)$. Together with the uniform bound from \eqref{avgram} this proves the first estimate of Theorem~\ref{averaged}.
+
+Let $\mu$ have mass $1/n$ per nontrivial eigenangle $\theta\in[0,\pi]$ counted with multiplicity, so the eigenvalue is $2r\cos\theta$. Put $Y=[1/D,\pi-1/D]$. The mass outside $Y$ is $O_q(D^{-3})$. Indeed the sum of $U_j(\cos\theta)$ over $0\le j<D$ is $\gg D^2$ for $0\le\theta\le1/D$ by $U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta$, with endpoint values by continuity. At the other end alternate the signs. Now use \eqref{avgram}. Thus deleting these angles from $V_t$ costs $O_{q,C}(D^{-1})$ for $t\le CL$.
+
+On $Y$ put $d\nu=d\mu/\sin^2\theta$. For $S(\theta)=\sum_{j=1}^D\sin^2(j\theta)$ one has $S\gg D$ there. This follows by summing cosines when $\sin\theta\ge2/D$, and otherwise by taking $j$ between $D/8$ and $D/4$ for large $D$. Since $\int_Y S\,d\nu\ll_q D$ by \eqref{avgram}, $\nu$ has bounded mass. Duality in the same estimate yields, for fixed $C'>0$,
+\begin{equation}\label{avbessel}
+ \sum_{1\le j\le C'D}\left|\int_Y f(\theta)\sin(j\theta)\,d\nu\right|^2
+ \ll_{q,C'} \norm f_{L^2(\nu)}^2 .
+\end{equation}
+Indeed the squared norm of $\sum_j\alpha_j\sin(j\theta)$ in $L^2(\nu)$ is the squared norm of $\sum_j\alpha_j U_{j-1}$ in $L^2(\mu|_Y)$. The bound \eqref{avbessel} holds also for cosines. Insert $1=\sum_{i=1}^D \sin(i\theta)w_i(\theta)$ with $w_i=\sin(i\theta)/S$. Multiply the sine by the cosine and use the two shifted sines in \eqref{avbessel}, enlarging $C'$ by one and reflecting negative indices. The triangle inequality in $\ell^2$ gives the result since $\sum_i w_i^2=1/S\ll1/D$ implies $\sum_i\norm{fw_i}_{L^2(\nu)}\ll\norm f_{L^2(\nu)}$.
+
+Finally
+\[
+ \sin\theta\, M_t(\theta)
+ =(1-q^{-1})\cos\theta\sin(t\theta)+(1+q^{-1})\sin\theta\cos(t\theta),
+\]
+where $M_t(\theta)$ denotes the multiplier. Its square is a constant in $t$ plus bounded functions of $\theta$ times $\sin(2t\theta)$ and $\cos(2t\theta)$. Integrating against $(q/d)\nu$ and using \eqref{avbessel} gives $\sum_{1\le t\le CL}|V_t-\gamma_n|^2\ll_{q,C}1$ for a common constant $\gamma_n$, including the cost of the deleted angles. On the first $\lfloor\min(C,1/2)L\rfloor$ times the first estimate gives $V_t=1+O_q(1/L)$, so $|\gamma_n-1|\ll_{q,C}L^{-1/2}$. This proves the theorem.\hfill$\square$
 
 \section{Two degrees and the zero eigenspace}
 Let $G$ be bipartite with degrees $K+1$ on $U$ and $k+1$ on $V$, for fixed $K>k\ge2$. Let $A$ be the biadjacency matrix, with rows in $U$. Put $Q=Kk$, $r=\sqrt Q$ and $N=|E|$. We impose the following condition on each nonzero singular value $s$ other than the top value $\sqrt{(K+1)(k+1)}$:
@@ -215,7 +489,7 @@ For regular graphs use $b=q$, $c=0$, and full-space uniform measure. The operato
 \[
  0\le u\log u-u+1\ll |u-1|^p\quad(u\ge0,\ 3/2\le p\le2),
 \]
-uniformly by Taylor expansion at one and the growth at infinity. Taking $p=2-1/(h+2)$ bounds the late entropy by $O((1+h)^2 b^{-h})$ in the regular case and $O((1+h)^2 k^{-2h})$ in the two-degree case, with $h$ in the respective time units. The logarithm of the reciprocal reference mass of the support is a lower bound before the window. The argument gives no unconditional window at $p=2$.
+uniformly by Taylor expansion at one and the growth at infinity. Taking $p=2-1/(h+2)$ bounds the late entropy by $O((1+h)^2 b^{-h})$ in the regular case and $O((1+h)^2 k^{-2h})$ in the two-degree case, with $h$ in the respective time units. The logarithm of the reciprocal reference mass of the support is a lower bound before the window. For $p=2$ the regular case has the different worst-start behaviour of Section~\ref{worst}.
 
 \section{Ordinary random walk}
 Now allow immediate reversals. Count time in blocks of one step in a regular graph and two steps in a graph with unequal degrees. Measure tree distance in the same units at the ends of blocks. Write $n$ for the total number of vertices. Put
@@ -393,16 +667,27 @@ Beyond $\log t$ the shortfall contribution is $O(t\e^{-c(\log t)^2})$ by an expo
 \]
 The mesh tends to zero and the tails are uniformly bounded by sums of $w\e^{-w}$. This proves \eqref{gauss}. Since $\sqrt t\,\e^{-z^2/2}/z^2\to\e^{-s/2}$, equation \eqref{short} proves (iii) and completes Theorem~\ref{ordinary}.\hfill$\square$
 
-\begin{thebibliography}{4}\small\raggedright
+\clearpage
+\begin{thebibliography}{9}\small\raggedright
 \bibitem{efmp} S. Evra, B. Feigon, K. Maurischat and O. Parzanchevski.
 \href{https://arxiv.org/abs/2312.06507v3}{\textit{Ramanujan bigraphs}}. arXiv:2312.06507v3.
+\bibitem{kahale} N. Kahale.
+\href{https://www.cs.princeton.edu/~zdvir/expanders/Kahale.pdf}{\textit{Eigenvalues and expansion of regular graphs}}. J. ACM 42 (1995), 1091--1106.
+\bibitem{kk} A. Kamber and T. Kaufman.
+\href{https://arxiv.org/abs/2103.04311}{\textit{Combinatorics via closed orbits: number theoretic Ramanujan graphs are not unique neighbor expanders}}. arXiv:2103.04311.
 \bibitem{lp} E. Lubetzky and Y. Peres.
 \href{https://arxiv.org/abs/1507.04725}{\textit{Cutoff on all Ramanujan graphs}}. arXiv:1507.04725.
+\bibitem{mss} A. W. Marcus, D. A. Spielman and N. Srivastava.
+\href{https://arxiv.org/abs/1304.4132}{\textit{Interlacing families I: bipartite Ramanujan graphs of all degrees}}. arXiv:1304.4132.
+\bibitem{mor} M. Morgenstern.
+\href{https://www.cs.ubc.ca/sites/default/files/tr/1991/TR-91-11.pdf}{\textit{Existence and explicit constructions of $q+1$ regular Ramanujan graphs for every prime power $q$}}. UBC Technical Report TR-91-11 (1991).
 \bibitem{ns} E. Nestoridi and P. Sarnak.
 \href{https://arxiv.org/abs/2103.15176}{\textit{Bounded cutoff window for the non-backtracking random walk on Ramanujan graphs}}. arXiv:2103.15176.
 \bibitem{ozawa} N. Ozawa.
 \href{https://arxiv.org/abs/2009.00837}{\textit{An entropic proof of cutoff on Ramanujan graphs}}. arXiv:2009.00837.
+\bibitem{sz} P. Sarnak and N. Zubrilina.
+\href{https://arxiv.org/abs/2201.03523}{\textit{Convergence to the Plancherel measure of Hecke eigenvalues}}. arXiv:2201.03523.
 \end{thebibliography}
 \smallskip
-\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. Lean checks Theorem~\ref{reg} for vertices and directed edges, and the finite collision criterion including \eqref{shift}. The results in Sections 2 and 3 have written proofs only. No person has checked the mathematics.}
+\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. Lean checks Theorem~\ref{reg}, the finite collision criterion including \eqref{shift}, and \eqref{twineq} given twins. The constructions, the upper bound in Theorem~\ref{delay} and all subsequent results have written proofs only. No person has checked the mathematics.}
 \end{document}

@@ -43,3 +43,11 @@ blocks 8192 free shortfall 0.49235 normal 0.482928
 blocks 65536 free shortfall 0.480137 normal 0.475339
 160 exact tilted laws passed
 
+$ python3 -B check/twins.py
+degree 3 vertices 6 m 3 ordered pair counts 48 216
+degree 3 vertices 12 m 4 ordered pair counts 120 384
+degree 3 vertices 24 m 5 ordered pair counts 198 862
+degree 3 vertices 48 m 6 ordered pair counts 524 1642
+degree 3 vertices 96 m 7 ordered pair counts 1094 4104
+degree 3 vertices 192 m 8 ordered pair counts 2552 7656
+degree 4 vertices 738 m 7 ordered pair counts 19212 134632

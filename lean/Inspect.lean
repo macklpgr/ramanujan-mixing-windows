@@ -68,3 +68,10 @@ import Regular
 #check Window.collision_criterion
 #check Window.collision_of_later
 #check Window.collision_window
+#print Window.escapes
+#check Window.walk_in
+#check Window.escapes_card
+#check Window.twin_decomposition
+#check Window.twin_collision_step
+#check Window.twin_collision
+#check Window.twin_delay

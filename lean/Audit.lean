@@ -45,3 +45,9 @@ import Regular
 #print axioms Window.collision_criterion
 #print axioms Window.collision_of_later
 #print axioms Window.collision_window
+#print axioms Window.walk_in
+#print axioms Window.escapes_card
+#print axioms Window.twin_decomposition
+#print axioms Window.twin_collision_step
+#print axioms Window.twin_collision
+#print axioms Window.twin_delay

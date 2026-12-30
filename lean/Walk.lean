@@ -221,7 +221,7 @@ private theorem erase_reverse (hq : 2 ≤ q) (t : ℕ) (a v : V)
 
 /-- A uniform incoming edge leaves the first outgoing neighbour uniform.
 At time zero this accounts for all q+1 possible initial reversals. -/
-private theorem walk_in (hq : 2 ≤ q) (reg : G.IsRegularOfDegree (q+1))
+theorem walk_in (hq : 2 ≤ q) (reg : G.IsRegularOfDegree (q+1))
     (t : ℕ) (v : V) (f : V → ℝ) :
     (∑ w ∈ G.neighborFinset v, edgeWalk G q t w v (fun e => f e.2)) =
       ((q:ℝ)+1) * walk G q t v f := by

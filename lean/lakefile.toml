@@ -1,10 +1,10 @@
 name = "MixingWindows"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["MixingWindows"]
 
 [[lean_lib]]
 name = "MixingWindows"
-roots = ["Common", "Window", "Bounds", "Walk", "Parity", "Spectrum", "Vertex", "Mixing", "EdgeBasis", "EdgeWalk", "EdgeModes", "Edge", "Collision", "Regular"]
+roots = ["Common", "Window", "Bounds", "Walk", "Parity", "Spectrum", "Vertex", "Mixing", "EdgeBasis", "EdgeWalk", "EdgeModes", "Edge", "Collision", "Twins", "Regular"]
 
 [[require]]
 name = "mathlib"

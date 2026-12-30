@@ -2,7 +2,7 @@ module
 
 public import Mixing
 public import Edge
-public import Collision
+public import Twins
 
 @[expose] public section
 
