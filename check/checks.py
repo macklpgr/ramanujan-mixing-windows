@@ -1,4 +1,6 @@
 """Exact checks of the two graph bounds and the path-count recurrence."""
+from fractions import Fraction
+
 def ceil_log(N,q):
     m=0
     while q**m<N: m+=1
@@ -29,6 +31,7 @@ def check(name, adj, side=None):
             assert excess**2 <= (k*k*q*den**2 if directed else 0)
         assert diff*N>=den*(N-mult*total)
     counted=0
+    shifts=0
     for directed in (False,True):
         parity=[side[u] for u,v in edges] if directed and side else side
         for start in range(len(edges) if directed else n):
@@ -45,6 +48,23 @@ def check(name, adj, side=None):
                         factor=q+1 if t==2 else q
                         assert row==[sum(history[-1][v] for v in adj[u])-factor*history[-2][u] for u in range(n)]
                     history.append(row)
+                    # E_t^2 in two ways, using exact ordered-pair counts.
+                    a=2 if side else 1
+                    total=sum(row)
+                    pairs=sum(c*c for c in row)
+                    e2=Fraction(n*pairs, total**2)-a
+                    assert e2==Fraction(sum((n*c-(a*total if not side or
+                        side[i]==(side[start]+t)%2 else 0))**2
+                        for i,c in enumerate(row)), n*total**2)
+                    if t>=ceil_log(n,q):
+                        h=(t-ceil_log(n,q))//2
+                        base=history[t-2*h]
+                        y=Fraction(n*sum(c*c for c in base),sum(base)**2)-a
+                        x=q**(2*h)*e2
+                        # |sqrt(x)-sqrt(y)| <= 2h without rounding roots.
+                        assert x>=0 and y>=0
+                        assert max(0,x+y-4*h*h)**2<=4*x*y
+                        shifts+=1
                 test(row,t,start,parity,directed)
                 counted+=1
                 if t or directed:
@@ -52,7 +72,7 @@ def check(name, adj, side=None):
                     for c,idx in zip(ev,nxt):
                         for j in idx: new[j]+=c
                     ev=new
-    print(name, counted)
+    print(name, counted, "distance checks,", shifts, "collision shifts")
     return counted
 
 count=0

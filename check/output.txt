@@ -1,20 +1,20 @@
 $ python3 -B check/checks.py
-complete 4 320
-complete 5 475
-complete 6 684
-complete 7 931
-complete 8 1216
-complete 9 1539
-balanced bipartite 3 504
-balanced bipartite 4 800
-balanced bipartite 5 1140
-balanced bipartite 6 1596
-balanced bipartite 7 2128
-cube 3 672
-cube 4 1600
-cube 5 3840
-Petersen 840
-triangular prism 504
+complete 4 320 distance checks, 72 collision shifts
+complete 5 475 distance checks, 85 collision shifts
+complete 6 684 distance checks, 102 collision shifts
+complete 7 931 distance checks, 119 collision shifts
+complete 8 1216 distance checks, 136 collision shifts
+complete 9 1539 distance checks, 153 collision shifts
+balanced bipartite 3 504 distance checks, 108 collision shifts
+balanced bipartite 4 800 distance checks, 144 collision shifts
+balanced bipartite 5 1140 distance checks, 170 collision shifts
+balanced bipartite 6 1596 distance checks, 204 collision shifts
+balanced bipartite 7 2128 distance checks, 238 collision shifts
+cube 3 672 distance checks, 144 collision shifts
+cube 4 1600 distance checks, 272 collision shifts
+cube 5 3840 distance checks, 544 collision shifts
+Petersen 840 distance checks, 170 collision shifts
+triangular prism 504 distance checks, 108 collision shifts
 Total exact distance tests 18789
 Biregular checks, both orientations 1008
 

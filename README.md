@@ -1,6 +1,6 @@
 # Mixing windows on Ramanujan graphs and bigraphs
 
-Mack Grenfell · 29 December 2026
+Mack Grenfell · [Version 1.1.0](https://github.com/macklpgr/ramanujan-mixing-windows/releases/tag/v1.1.0) · [First edition](https://github.com/macklpgr/ramanujan-mixing-windows/releases/tag/v1.0.0)
 
 [Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Interactive page](https://onlytheorems.com/paper/ramanujan-mixing-windows) · [Author’s page](https://mackgrenfell.com/maths/papers/ramanujan-mixing-windows)
 
@@ -10,7 +10,7 @@ For ordinary random walk, the tree radius in the Gaussian approximation changes 
 
 ## Reproduce the checks
 
-The first program checks path counts and exact distances on small regular and biregular graphs. The second checks the radial decomposition and tilted laws for the ordinary walk. Run from the repository root with Python 3.10 or later. Only the standard library is needed.
+The first program checks exact distances and collision probabilities on regular graphs, plus the filtered recurrence on a biregular example. The second checks the radial decomposition and tilted laws for the ordinary walk. Run from the repository root with Python 3.10 or later. Only the standard library is needed.
 
 ```sh
 python3 -B check/checks.py
@@ -19,20 +19,33 @@ python3 -B check/radial.py
 
 Compare with [the recorded output](check/output.txt). Finite examples cannot establish the general results.
 
-## Lean proof of the scalar bound
+## Lean proof of Theorem 1
 
-[Window.lean](lean/Window.lean) proves the numerical estimate for the regular vertex walk from a spectral expansion, a recurrence and bounds on the coefficients and probabilities. The graph interpretation, construction of the expansion and remaining results are proved in prose.
+[Window.regular_mixing](lean/Regular.lean) proves the upper and lower bounds for vertices and directed edges on a finite connected simple $(q+1)$-regular Ramanujan graph, $q\ge 2$. For $N=n$ or $N=n(q+1)$ respectively, take $m=\lceil\log_q N\rceil$ or one more. At $m+2h$ the worst-start total variation bounds are $(1+h)/q^h$ and $(1+(1+\sqrt q)h)/q^h$. The width in [vertex_window](lean/Mixing.lean) and [edge_window](lean/Regular.lean) is uniform over graphs and covers every time on either side of the window.
 
-With Lean 4.37.1 and Lake installed, run the following from the repository root.
+* [Walk](lean/Walk.lean) counts trajectories with multiplicity, proves uniformity and derives the normalized recurrence, including the first reversal correction.
+* [Parity](lean/Parity.lean) identifies the reference law on both sides of a bipartite graph. [Spectrum](lean/Spectrum.lean) and [Vertex](lean/Vertex.lean) derive the expansion used in the [scalar estimate](lean/Window.lean) from the adjacency spectrum.
+* [EdgeWalk](lean/EdgeWalk.lean) relates directed-edge paths to the transition operator. [EdgeBasis](lean/EdgeBasis.lean), [EdgeModes](lean/EdgeModes.lean) and [Edge](lean/Edge.lean) use the real symmetric argument on pages 2–3. It handles the extra reversal modes at both exceptional eigenvalues.
+
+[Window.collision_window](lean/Collision.lean) proves the finite two-time criterion for the vertex $L^2$ window. Write $c_t$ for the chance that two independent walks from the same vertex end together. One still needs a uniform bound on $nc_m$ at both times. The paper makes no claim to the variance asymptotic in Nestoridi and Sarnak’s [Conjecture 1.8](https://arxiv.org/abs/2103.15176). Sections 2 and 3, including the unequal-degree and ordinary-walk results, have written proofs only.
+
+### Build and replay
+
+Use Lean 4.37.1. The [manifest](lean/lake-manifest.json) pins Mathlib and its dependencies. From the repository root, run
 
 ```sh
 cd lean
-lake update
-lake exe cache get
-lake env lean Window.lean
+export LEAN_NUM_THREADS=2
+lake exe cache get $(awk '/^public import Mathlib/ {print $3}' *.lean | sort -u)
+lake build
+lake env lean Inspect.lean
+lake env lean Audit.lean
+./replay.sh
 ```
 
-The [axiom report](lean/audit-output.txt) is from the pinned Mathlib revision.
+[Inspect](lean/Inspect.lean) prints the definitions and statements. Compare the audit with the [recorded output](lean/audit-output.txt). All 45 declarations use only `propext`, `Classical.choice` and `Quot.sound`. As a separate check, [replay.sh](lean/replay.sh) exports those declarations and their transitive dependencies with Lean’s `leanexport` and runs `leanchecker --from-export` in an empty kernel environment. The release passed both the build and replay.
+
+The attached `source.zip` contains the standalone TeX source. In an empty directory, unpack it and run `SOURCE_DATE_EPOCH=1798545600 tectonic main.tex` with Tectonic 0.17.0.
 
 ## Authorship and review
 

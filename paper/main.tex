@@ -32,10 +32,10 @@
 \begingroup\setlength{\parindent}{0pt}
 {\fontsize{23}{27}\selectfont\bfseries Mixing windows on Ramanujan\\graphs and bigraphs\par}
 \vspace{9pt}
-{\color{slate}Mack Grenfell\hfill 29 December 2026\par}
+{\color{slate}Mack Grenfell\hfill Version 1.1\enspace$\cdot$\enspace 29 December 2026\par}
 \vspace{13pt}
 \small\textbf{Abstract.}
-We prove a bounded total variation cutoff window for non-backtracking walks on every fixed-degree Ramanujan graph, without a girth hypothesis. A second difference argument handles biregular graphs with the adjacency Ramanujan bound, even with an unrestricted kernel on either side. For ordinary random walk we obtain the total variation and $L^p$ mixing times to bounded additive error for $1<p<2$, and a limiting profile in relative entropy. In total variation the Gaussian approximation uses the tree radius $\log_b(n/\sqrt t)$ in place of $\log_b n$, where $b$ is the branching factor per unit of time. The shift changes the mixing time by order $\log\log n$.\par
+We prove a bounded total variation cutoff window for non-backtracking walks on every fixed-degree Ramanujan graph, without a girth hypothesis. For vertices we reduce a bounded $L^2$ window to collision bounds at two consecutive times. A second difference argument handles biregular graphs with the adjacency Ramanujan bound, even with an unrestricted kernel on either side. For ordinary random walk we obtain the total variation and $L^p$ mixing times to bounded additive error for $1<p<2$, and a limiting profile in relative entropy. In total variation the Gaussian approximation uses the tree radius $\log_b(n/\sqrt t)$ in place of $\log_b n$, where $b$ is the branching factor per unit of time. The shift changes the mixing time by order $\log\log n$.\par
 \endgroup
 
 \section{The bounded window}
@@ -58,7 +58,7 @@ Let $P_t$ be the endpoint kernel and $A$ the adjacency matrix. Then
 \[
  P_0=I,\qquad P_1=A/(q+1),\qquad qP_{t+2}=AP_{t+1}-P_t\quad(t\ge0).
 \]
-Indeed the length-two count is $A^2-(q+1)I$. For $t\ge1$ extend the length-$(t+1)$ paths and remove $q$ forbidden reversals per path of length $t$. Divide by the path count. Put $r=\sqrt q$. On a nontrivial eigenvector of eigenvalue $2rx$, the multiplier $z_t$ of $r^tP_t$ satisfies
+Indeed the length-two count is $A^2-(q+1)I$. For $t\ge1$ prepend one edge to the length-$(t+1)$ paths and remove $q$ forbidden initial reversals per path of length $t$. Divide by the path count. Put $r=\sqrt q$. On a nontrivial eigenvector of eigenvalue $2rx$, the multiplier $z_t$ of $r^tP_t$ satisfies
 \[
  z_0=1,\qquad z_1=2qx/(q+1),\qquad z_{t+2}=2xz_{t+1}-z_t.
 \]
@@ -99,6 +99,49 @@ On a two-dimensional block $M=rB$ has determinant one and trace $\lambda/r\in[-2
  \frac{f(w)-f(\bar w)}{w-\bar w}=w^{t+1}+\bar w^{t+1},
 \]
 with the derivative at $w=\pm1$. Thus the diagonal of $f(M)$ has norm at most two and its off-diagonal part has norm at most $2r$. This gives $\norm{f(M)}\le 2+2r$, valid also on the reversal space. After removing the trivial lines, the point and centered indicator in \eqref{increment} have norms at most $1$ and $\sqrt N/2$. Repeating the same sum proves Theorem~\ref{reg}.\hfill$\square$
+
+\topic{A real symmetric calculation for edges}
+Here is the alternative edge argument used in the formal proof. Write $d=q+1$. For a function $f$ on directed edges let $O_f$ and $I_f$ be its outgoing and incoming sums at each vertex. Put
+\[
+ \mathcal K f(u,v)=O_f(v)+I_f(u)-d f(v,u),\qquad
+ qBf(u,v)=O_f(v)-f(v,u).
+\]
+The first two terms in $\mathcal K$ are transposes of each other and reversal is symmetric. Direct summation gives
+\[
+ O_{\mathcal K f}=AO_f,\qquad I_{\mathcal K f}=AI_f,\qquad qB^2=B\mathcal K-I .
+\]
+Take a unit eigenvector $f$ of $\mathcal K$ with eigenvalue $\lambda$. If both sums vanish, applying reversal twice gives $\lambda^2=d^2$. Thus for $\lambda\ne\pm d$ the adjacency bound applies, and the reference expectation of $f$ vanishes since it is the vertex reference applied to $O_f/d$. Put $x=\lambda/(2r)$. The last identity gives the same recurrence as for the vertex multipliers, now with initial terms $f,rBf$. Induction gives
+\[
+ (rB)^{t+2}f-(rB)^t f=-2T_t(x)f+2rT_{t+1}(x)Bf .
+\]
+
+When $\lambda=sd$, $s=\pm1$, each of $I_f,O_f$ changes by a factor $s$ across every edge. This follows by summing squared edge differences with that sign. Set $\delta=I_f-sO_f$. Then
+\[
+ \sum_v\delta(v)^2=\sum_{(u,v)} f(u,v)\big(\delta(v)-s\delta(u)\big)=0.
+\]
+With $P(u,v)=O_f(u)/d$ we have $BP=sP$, and substituting $I_f=sO_f$ in the eigenvalue equation yields $B(f-P)=(s/q)(f-P)$. The reference expectation is $s^tP$. After its subtraction the rescaled difference is $-(s/r)^t(f-sBf)$.
+
+In both cases the difference is $a f+bBf$ with $|a|\le2$, $|b|\le2r$. Expand a test function in the orthonormal eigenbasis of $\mathcal K$. Parseval bounds the two sums before applying $B$ by $2$ and $2r$ times the test norm. Contraction gives the claimed bound. In particular, the extra modes at $\pm d$ cause no loss.
+
+\topic{A collision criterion for vertices}
+Fix a start $v$, write $p_t=P_t(v,\cdot)$, and let $a=2$ in the bipartite case and $a=1$ otherwise. For two independent walks from $v$, the probability of a common endpoint at time $t$ is $c_t=\sum_w p_t(w)^2$. Equivalently it is the fraction of ordered pairs of admissible paths that end together, counting a path paired with itself. Put
+\[
+ E_t=\Big(n\sum_w (p_t(w)-\pi_{v,t}(w))^2\Big)^{1/2}.
+\]
+Here $\pi_{v,t}$ denotes the reference law. Since $p_t$ is supported on the allowed side, $E_t^2=nc_t-a$. The $L^2$ distance of the density from one on that side is $E_t/\sqrt a$.
+
+For either vertex time $m$ in Theorem~\ref{reg} and every $h\ge0$,
+\begin{equation}\label{shift}
+ \big|q^h E_{m+2h}-E_m\big|\le 2h.
+\end{equation}
+Indeed, replace the indicator in \eqref{increment} by any test of counting norm one. Bessel gives $\sum b_i^2\le1$, so the rescaled difference against the test is at most two. By duality and the reverse triangle inequality, $|r^{t+2}E_{t+2}-r^tE_t|\le2\sqrt n$. Sum and use $r^m\ge\sqrt n$.
+
+Consequently for each $C\ge0$, the inequalities $nc_m\le C^2+a$ at both times are equivalent to
+\[
+ E_{m+2h}\le(C+2h)q^{-h}
+ \quad\text{for both times and every }h\ge0 .
+\]
+For the converse take $h=0$. More generally, $E_{m+2h}\le B$ implies $nc_m\le(q^hB+2h)^2+a$. Thus a bounded $L^2$ window in a fixed-degree family is equivalent to $nc_m=O(1)$ uniformly over starts and both times. Here a bounded window requires small distance at \emph{all} sufficiently late fixed offsets and beyond. On the early side Cauchy--Schwarz on the support gives $E_t^2\ge n/((q+1)q^{t-1})-a$ for $t\ge1$. This criterion supplies neither the uniform collision bound nor the variance asymptotic of \cite[Conjecture 1.8]{ns}.
 
 \section{Two degrees and the zero eigenspace}
 Let $G$ be bipartite with degrees $K+1$ on $U$ and $k+1$ on $V$, for fixed $K>k\ge2$. Let $A$ be the biadjacency matrix, with rows in $U$. Put $Q=Kk$, $r=\sqrt Q$ and $N=|E|$. We impose the following condition on each nonzero singular value $s$ other than the top value $\sqrt{(K+1)(k+1)}$:
@@ -172,7 +215,7 @@ For regular graphs use $b=q$, $c=0$, and full-space uniform measure. The operato
 \[
  0\le u\log u-u+1\ll |u-1|^p\quad(u\ge0,\ 3/2\le p\le2),
 \]
-uniformly by Taylor expansion at one and the growth at infinity. Taking $p=2-1/(h+2)$ bounds the late entropy by $O((1+h)^2 b^{-h})$ in the regular case and $O((1+h)^2 k^{-2h})$ in the two-degree case, with $h$ in the respective time units. The logarithm of the reciprocal reference mass of the support is a lower bound before the window. We make no assertion at $p=2$.
+uniformly by Taylor expansion at one and the growth at infinity. Taking $p=2-1/(h+2)$ bounds the late entropy by $O((1+h)^2 b^{-h})$ in the regular case and $O((1+h)^2 k^{-2h})$ in the two-degree case, with $h$ in the respective time units. The logarithm of the reciprocal reference mass of the support is a lower bound before the window. The argument gives no unconditional window at $p=2$.
 
 \section{Ordinary random walk}
 Now allow immediate reversals. Count time in blocks of one step in a regular graph and two steps in a graph with unequal degrees. Measure tree distance in the same units at the ends of blocks. Write $n$ for the total number of vertices. Put
@@ -350,7 +393,7 @@ Beyond $\log t$ the shortfall contribution is $O(t\e^{-c(\log t)^2})$ by an expo
 \]
 The mesh tends to zero and the tails are uniformly bounded by sums of $w\e^{-w}$. This proves \eqref{gauss}. Since $\sqrt t\,\e^{-z^2/2}/z^2\to\e^{-s/2}$, equation \eqref{short} proves (iii) and completes Theorem~\ref{ordinary}.\hfill$\square$
 
-\begin{thebibliography}{4}\small
+\begin{thebibliography}{4}\small\raggedright
 \bibitem{efmp} S. Evra, B. Feigon, K. Maurischat and O. Parzanchevski.
 \href{https://arxiv.org/abs/2312.06507v3}{\textit{Ramanujan bigraphs}}. arXiv:2312.06507v3.
 \bibitem{lp} E. Lubetzky and Y. Peres.
@@ -361,5 +404,5 @@ The mesh tends to zero and the tails are uniformly bounded by sums of $w\e^{-w}$
 \href{https://arxiv.org/abs/2009.00837}{\textit{An entropic proof of cutoff on Ramanujan graphs}}. arXiv:2009.00837.
 \end{thebibliography}
 \smallskip
-\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. A Lean proof checks the numerical bound for the regular vertex walk given the spectral data, coefficient and probability bounds. The remaining proofs are in prose. No person has checked the mathematics.}
+\noindent{\footnotesize\color{slate}AI-generated preprint by OpenAI Codex. Lean checks Theorem~\ref{reg} for vertices and directed edges, and the finite collision criterion including \eqref{shift}. The results in Sections 2 and 3 have written proofs only. No person has checked the mathematics.}
 \end{document}

@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-!
 Bounded total variation window: the scalar spectral argument.
 The input is the finite expansion of a centered event probability.
-The graph interpretation and the construction of the expansion are in the note.
+Vertex.lean constructs this expansion and Mixing.lean applies it to events.
 -/
 namespace Window
 open Finset
@@ -111,5 +115,4 @@ theorem window (x a b : ι → ℝ) (z : ι → ℕ → ℝ)
   nlinarith only [u, mul_le_mul_of_nonneg_left (prob m) (by positivity : 0 ≤ r^m),
     mul_le_mul_of_nonneg_left base (by positivity : (0:ℝ) ≤ k)]
 
-#print axioms Window.window
 end Window
